@@ -50,6 +50,8 @@
           # Upstream floors (click, opentelemetry-api, tomlkit, filelock) run ahead of nixpkgs.
           dontCheckRuntimeDeps = true;
 
+          dontCargoUseSystemLibs = true; # nixpkgs 26.11 cargo hook forces onig_sys system mode; build bundled oniguruma
+
           cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
             inherit (finalAttrs) pname src version;
             hash = "sha256-kaFUHCUigzdZnmo46hUIgndZiqQpJ4r3grDWLCDUodQ=";
