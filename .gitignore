@@ -1,2 +1,4 @@
 .devenv/
 .direnv/
+.den/.cache
+.den/.gc-root
