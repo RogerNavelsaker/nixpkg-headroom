@@ -34,17 +34,17 @@
         lib = pkgs.lib;
         python = pkgs.python313;
         py = python.pkgs;
-        headroomRevision = "af9f752c802aa9f249aa5be89e10f3f6bccb5623";
+        headroomRevision = "cc71418edd173c41dd9ee5d0f07c0841523bc2b1";
         headroomSrc = pkgs.fetchFromGitHub {
           owner = "headroomlabs-ai";
           repo = "headroom";
           rev = headroomRevision;
-          hash = "sha256-qECM4aUQc9BS2hzwt5oXf9nyNccXfd9y3UmNSD64Z2g=";
+          hash = "sha256-XQp3Fm7uNpjTBsPSejGJJHmUbCFWV5aL1yfe71gXILo=";
         };
 
         headroom = py.buildPythonApplication (finalAttrs: {
           pname = "headroom-ai";
-          version = "0.46.0";
+          version = "0.47.0";
           pyproject = true;
           src = headroomSrc;
           # Upstream floors (click, opentelemetry-api, tomlkit, filelock) run ahead of nixpkgs.
@@ -54,7 +54,7 @@
 
           cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
             inherit (finalAttrs) pname src version;
-            hash = "sha256-F0eNPLA6d87nNi8iU73Yt+AU5r6xlcBMeyB0yJtiZVQ=";
+            hash = "sha256-g+A976FsVWCx21eAYZpIbG0KsTsv4hsg+MOkfHDrEtY=";
           };
 
           nativeBuildInputs = [
@@ -164,7 +164,7 @@
               "org.opencontainers.image.description" =
                 "Headroom with Magika omitted and local Kompress ML enabled";
               "org.opencontainers.image.source" = "https://github.com/RogerNavelsaker/nixpkg-headroom";
-              "org.opencontainers.image.version" = "0.46.0";
+              "org.opencontainers.image.version" = "0.47.0";
               "org.opencontainers.image.revision" = headroomRevision;
             };
             User = "10001:10001";
